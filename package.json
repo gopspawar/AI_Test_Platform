@@ -1,0 +1,31 @@
+{
+  "name": "ai-test-automation-platform",
+  "version": "1.0.0",
+  "description": "AI-powered Web Application for automated website testing using LLMs, Playwright, and Ollama",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js",
+    "install:playwright": "playwright install --with-deps chromium firefox webkit"
+  },
+  "keywords": ["playwright", "ollama", "ai-testing", "automation", "llm"],
+  "author": "Gopal",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "playwright": "^1.47.0",
+    "axios": "^1.7.7",
+    "uuid": "^10.0.0",
+    "archiver": "^7.0.1",
+    "socket.io": "^4.7.5",
+    "morgan": "^1.10.0",
+    "helmet": "^7.1.0",
+    "express-rate-limit": "^7.4.0",
+    "puppeteer-html-pdf": "^3.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>AI Test Automation Platform</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>"/>
+  <link rel="stylesheet" href="css/main.css"/>
+  <link rel="stylesheet" href="css/components.css"/>
+  <link rel="stylesheet" href="css/animations.css"/>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-icon">🤖</span>
+        <span class="logo-text">AI Test Platform</span>
+      </div>
+      <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">&#9776;</button>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <span class="nav-icon">📊</span><span class="nav-label">Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" data-page="generate">
+        <span class="nav-icon">⚡</span><span class="nav-label">Generate Tests</span>
+      </a>
+      <a href="#" class="nav-item" data-page="execution">
+        <span class="nav-icon">▶️</span><span class="nav-label">Execution</span>
+      </a>
+      <a href="#" class="nav-item" data-page="reports">
+        <span class="nav-icon">📄</span><span class="nav-label">Reports</span>
+      </a>
+      <a href="#" class="nav-item" data-page="history">
+        <span class="nav-icon">🕐</span><span class="nav-label">History</span>
+      </a>
+      <a href="#" class="nav-item" data-page="chat">
+        <span class="nav-icon">💬</span><span class="nav-label">AI Chat</span>
+      </a>
+      <a href="#" class="nav-item" data-page="settings">
+        <span class="nav-icon">⚙️</span><span class="nav-label">Settings</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="ollama-status" id="ollamaStatus">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Checking...</span>
+      </div>
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main class="main-content" id="mainContent">
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title" id="pageTitle">Dashboard</h1>
+      </div>
+      <div class="topbar-right">
+        <div class="url-badge" id="currentUrlBadge" style="display:none">
+          <span>🌐</span><span id="currentUrlText"></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Pages -->
+    <div class="pages">
+
+      <!-- DASHBOARD PAGE -->
+      <section class="page active" id="page-dashboard">
+        <div class="dashboard-grid">
+          <div class="stat-card" id="statTotal">
+            <div class="stat-icon">🧪</div>
+            <div class="stat-num" id="statTotalNum">—</div>
+            <div class="stat-label">Total Tests</div>
+          </div>
+          <div class="stat-card pass" id="statPassed">
+            <div class="stat-icon">✅</div>
+            <div class="stat-num" id="statPassedNum">—</div>
+            <div class="stat-label">Passed</div>
+          </div>
+          <div class="stat-card fail" id="statFailed">
+            <div class="stat-icon">❌</div>
+            <div class="stat-num" id="statFailedNum">—</div>
+            <div class="stat-label">Failed</div>
+          </div>
+          <div class="stat-card rate" id="statRate">
+            <div class="stat-icon">📈</div>
+            <div class="stat-num" id="statRateNum">—</div>
+            <div class="stat-label">Pass Rate</div>
+          </div>
+        </div>
+
+        <div class="dashboard-body">
+          <div class="quick-start-card">
+            <h2>🚀 Quick Start</h2>
+            <p>Enter a website URL and let AI generate and execute tests for you.</p>
+            <div class="url-input-group">
+              <input type="url" id="quickUrl" placeholder="https://www.example.com" class="url-input"/>
+              <button class="btn btn-primary btn-glow" id="quickStartBtn">
+                <span>⚡ Generate & Run</span>
+              </button>
+            </div>
+            <div class="quick-examples">
+              <span>Try:</span>
+              <button class="example-btn" data-url="https://rahulshettyacademy.com/client">Rahul Shetty</button>
+              <button class="example-btn" data-url="https://www.demoblaze.com">DemoBlaze</button>
+              <button class="example-btn" data-url="https://rahulshettyacademy.com/seleniumPractise/#/">GreenKart</button>
+            </div>
+          </div>
+
+          <div class="recent-runs-card">
+            <h2>🕐 Recent Runs</h2>
+            <div id="recentRunsList" class="runs-list">
+              <div class="empty-state">No runs yet. Start by entering a URL above.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GENERATE PAGE -->
+      <section class="page" id="page-generate">
+        <div class="generate-container">
+          <!-- Step 1: URL -->
+          <div class="wizard-step" id="step1">
+            <div class="step-header">
+              <div class="step-num">1</div>
+              <div>
+                <h2>Enter Website URL</h2>
+                <p>The AI will analyze the website and generate test cases</p>
+              </div>
+            </div>
+            <div class="url-form">
+              <input type="url" id="analyzeUrl" placeholder="https://www.yourwebsite.com" class="url-input large"/>
+              <div class="url-options">
+                <label>Browser:
+                  <select id="analyzerBrowser" class="select-input">
+                    <option value="chromium">Chrome</option>
+                    <option value="firefox">Firefox</option>
+                    <option value="webkit">WebKit (Safari)</option>
+                  </select>
+                </label>
+                <label>Tests to generate:
+                  <input type="number" id="testCount" value="10" min="1" max="30" class="num-input"/>
+                </label>
+                <label>AI Model:
+                  <select id="modelSelect" class="select-input">
+                    <option value="llama3.2">llama3.2</option>
+                    <option value="qwen2.5-coder">qwen2.5-coder</option>
+                    <option value="deepseek-coder">deepseek-coder</option>
+                    <option value="mistral">mistral</option>
+                    <option value="codellama">codellama</option>
+                  </select>
+                </label>
+              </div>
+              <button class="btn btn-primary btn-large" id="analyzeBtn">
+                <span class="btn-icon">🔍</span> Analyze Website
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: App Summary -->
+          <div class="wizard-step hidden" id="step2">
+            <div class="step-header">
+              <div class="step-num">2</div>
+              <div>
+                <h2>Application Analysis</h2>
+                <p>AI has understood your website</p>
+              </div>
+            </div>
+            <div class="app-summary-grid" id="appSummaryGrid"></div>
+            <div class="screenshot-preview" id="screenshotPreview"></div>
+            <button class="btn btn-primary" id="generateTestsBtn">
+              <span class="btn-icon">🤖</span> Generate Test Cases
+            </button>
+          </div>
+
+          <!-- Step 3: Test Cases -->
+          <div class="wizard-step hidden" id="step3">
+            <div class="step-header">
+              <div class="step-num">3</div>
+              <div>
+                <h2>Generated Test Cases</h2>
+                <p id="testCaseSourceLabel"></p>
+              </div>
+            </div>
+            <div class="test-cases-toolbar">
+              <div class="filter-pills" id="categoryFilter"></div>
+              <div class="toolbar-actions">
+                <button class="btn btn-sm btn-outline" id="selectAllTests">Select All</button>
+                <button class="btn btn-sm btn-outline" id="deselectAllTests">Deselect All</button>
+                <button class="btn btn-primary" id="runSelectedBtn">
+                  <span class="btn-icon">▶️</span> Run Selected Tests
+                </button>
+              </div>
+            </div>
+            <div class="test-cases-list" id="testCasesList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXECUTION PAGE -->
+      <section class="page" id="page-execution">
+        <div class="execution-layout">
+          <div class="execution-left">
+            <div class="exec-status-card">
+              <h2>Execution Status</h2>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" id="execProgressBar" style="width:0%"></div>
+              </div>
+              <div class="exec-stats">
+                <span id="execCurrent">0</span> / <span id="execTotal">0</span> tests
+              </div>
+            </div>
+            <div class="exec-log-card">
+              <h3>Live Log</h3>
+              <div class="exec-log" id="execLog"></div>
+            </div>
+          </div>
+          <div class="execution-right">
+            <div class="exec-results-card">
+              <h3>Results</h3>
+              <div id="execResults" class="exec-results"></div>
+            </div>
+            <div class="exec-screenshot-card">
+              <h3>Last Screenshot</h3>
+              <div id="execScreenshot" class="screenshot-box">
+                <div class="screenshot-placeholder">Screenshots will appear here</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REPORTS PAGE -->
+      <section class="page" id="page-reports">
+        <div class="reports-container">
+          <div class="reports-header">
+            <h2>Test Reports</h2>
+            <p>Generated HTML and JSON reports from all test runs</p>
+          </div>
+          <div class="reports-list" id="reportsList">
+            <div class="empty-state">No reports yet.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HISTORY PAGE -->
+      <section class="page" id="page-history">
+        <div class="history-container">
+          <div class="history-header">
+            <h2>Execution History</h2>
+            <p>All past test runs</p>
+          </div>
+          <div class="history-list" id="historyList">
+            <div class="empty-state">No history yet.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI CHAT PAGE -->
+      <section class="page" id="page-chat">
+        <div class="chat-container">
+          <div class="chat-messages" id="chatMessages">
+            <div class="chat-bubble ai">
+              <div class="bubble-icon">🤖</div>
+              <div class="bubble-content">
+                Hello! I'm your AI QA assistant. Ask me anything about test failures, locators, Playwright, or QA best practices.
+              </div>
+            </div>
+          </div>
+          <div class="chat-suggestions">
+            <button class="suggestion-btn" data-msg="Why did my test fail?">Why did my test fail?</button>
+            <button class="suggestion-btn" data-msg="Generate a login test case">Generate login test</button>
+            <button class="suggestion-btn" data-msg="How do I fix a broken locator?">Fix broken locator</button>
+            <button class="suggestion-btn" data-msg="Explain the test results">Explain results</button>
+          </div>
+          <div class="chat-input-row">
+            <input type="text" id="chatInput" placeholder="Ask anything about your tests..." class="chat-input"/>
+            <button class="btn btn-primary" id="chatSendBtn">Send</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS PAGE -->
+      <section class="page" id="page-settings">
+        <div class="settings-container">
+          <h2>Settings</h2>
+          <div class="settings-grid">
+            <div class="settings-card">
+              <h3>🤖 AI Model</h3>
+              <label>Default Model
+                <select id="settingsModel" class="select-input">
+                  <option value="llama3.2">llama3.2</option>
+                  <option value="qwen2.5-coder">qwen2.5-coder</option>
+                  <option value="deepseek-coder">deepseek-coder</option>
+                  <option value="mistral">mistral</option>
+                  <option value="codellama">codellama</option>
+                </select>
+              </label>
+              <label>Temperature (creativity): <span id="tempVal">0.3</span>
+                <input type="range" id="settingsTemp" min="0" max="1" step="0.1" value="0.3"/>
+              </label>
+              <label>Ollama Host
+                <input type="text" id="settingsOllamaHost" value="http://127.0.0.1:11434" class="text-input"/>
+              </label>
+            </div>
+            <div class="settings-card">
+              <h3>🎭 Playwright</h3>
+              <label>Browser
+                <select id="settingsBrowser" class="select-input">
+                  <option value="chromium">Chrome</option>
+                  <option value="firefox">Firefox</option>
+                  <option value="webkit">WebKit (Safari)</option>
+                </select>
+              </label>
+              <label>Headless Mode
+                <input type="checkbox" id="settingsHeadless" checked/>
+              </label>
+              <label>Timeout (ms)
+                <input type="number" id="settingsTimeout" value="30000" class="num-input"/>
+              </label>
+              <label>Retries
+                <input type="number" id="settingsRetries" value="2" min="0" max="5" class="num-input"/>
+              </label>
+            </div>
+            <div class="settings-card">
+              <h3>🧪 Test Generation</h3>
+              <label>Max Tests to Generate
+                <input type="number" id="settingsMaxTests" value="10" min="1" max="30" class="num-input"/>
+              </label>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="saveSettingsBtn">💾 Save Settings</button>
+          <div id="settingsSaved" class="settings-saved hidden">✅ Settings saved!</div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Loading overlay -->
+  <div class="loading-overlay hidden" id="loadingOverlay">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <div class="loading-title" id="loadingTitle">Analyzing website...</div>
+      <div class="loading-sub" id="loadingSub">This may take 10-30 seconds</div>
+      <div class="typing-dots"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/execution.js"></script>
+  <script src="js/generate.js"></script>
+  <script src="js/reports.js"></script>
+  <script src="js/history.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
